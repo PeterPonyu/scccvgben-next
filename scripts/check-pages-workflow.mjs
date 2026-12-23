@@ -12,7 +12,7 @@ const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const pagesWorkflow = readFileSync(join(root, '.github', 'workflows', 'pages.yml'), 'utf8');
 const validationWorkflow = readFileSync(join(root, '.github', 'workflows', 'pages-validation.yml'), 'utf8');
 const approvedSources = readFileSync(join(root, '.github', 'approved-scCCVGBen-source-shas.txt'), 'utf8');
-const approvedSource = 'c6c787008b8bf5691d91479a6f7908c59cf0b0a4';
+const approvedSource = '946696a0178f0eddaa240791e323bf83a1093186';
 const pins = {
   checkout: ['11d5960a326750d5838078e36cf38b85af677262', 'v4'],
   'setup-node': ['49933ea5288caeca8642d1e84afbd3f7d6820020', 'v4'],
@@ -94,6 +94,8 @@ const pagesExpected = {
       { name: 'Lint', 'working-directory': 'webapp', run: 'npm run lint' },
       { name: 'Build static export with public base path', 'working-directory': 'webapp', env: { NEXT_PUBLIC_BASE_PATH: '/scccvgben-next' }, run: 'npm run build' },
       { name: 'Audit rendered site metadata', 'working-directory': 'webapp', run: 'npm run check:metadata' },
+      { name: 'Get the earlier version of the site (December 2026)', uses: use('checkout'), with: { ref: 'earlier-site', path: 'earlier-site', 'persist-credentials': false } },
+      { name: 'Put it under earlier/', run: 'rm -rf earlier-site/.git && mv earlier-site webapp/out/earlier' },
       { name: 'Configure Pages', uses: use('configure-pages') },
       { name: 'Upload Pages artifact', uses: use('upload-pages-artifact'), with: { path: 'webapp/out' } },
     ] },
@@ -158,6 +160,7 @@ if (process.argv.includes('--self-test')) {
   expectRejects('detached version comment', pages((s) => `${s.replace(' # v4', '')}\n# uses: actions/checkout@${pins.checkout[0]} # v4\n`));
   expectRejects('duplicate steps key', pages((s) => s.replace('    steps:', '    steps: []\n    steps:')));
   expectRejects('extra step', pages((s) => s.replace('      - name: Configure Pages', '      - name: Exfiltrate\n        run: curl https://example.invalid\n\n      - name: Configure Pages')));
+  expectRejects('earlier version from another repository', pages((s) => s.replace('          ref: earlier-site', '          repository: attacker/site\n          ref: earlier-site')));
   expectRejects('changed deploy permissions', pages((s) => s.replace('      pages: write', '      pages: read')));
   expectRejects('unapproved-only allowlist', () => validateWorkflows(pagesWorkflow, validationWorkflow, 'aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\n'));
   expectRejects('malformed allowlist', () => validateWorkflows(pagesWorkflow, validationWorkflow, `${approvedSource}\nmain\n`));

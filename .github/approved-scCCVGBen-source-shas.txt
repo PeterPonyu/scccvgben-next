@@ -1,6 +1,5 @@
-# Approved source revisions for the manual Pages deployment.
+# The commit of PeterPonyu/scCCVGBen whose webapp/ folder is published.
 #
-# The checker permits only the current source revision below.
-# 2026-12-23: working links between the cards, the atlas and the other sites, and
-# the public accession of 22 cohorts; lint, build and metadata audit passed.
-c6c787008b8bf5691d91479a6f7908c59cf0b0a4
+# Only this commit is accepted. scripts/check-pages-workflow.mjs holds the same one
+# as approvedSource; change both together.
+946696a0178f0eddaa240791e323bf83a1093186
