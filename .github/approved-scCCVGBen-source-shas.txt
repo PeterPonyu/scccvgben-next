@@ -1,7 +1,6 @@
 # Approved source revisions for the manual Pages deployment.
 #
-# The previous rollout (3f1db58…) was superseded on 2026-09-02. The checker
-# intentionally permits only the current source revision below.
-# 2026-09-02: public graph navigation release; local lint, public-base build,
-# metadata audit, Hugo build, and cross-surface link tests passed.
-f1f8ffdeb2f11a3b4a431736080559aa6770dc64
+# The checker permits only the current source revision below.
+# 2026-12-23: working links between the cards, the atlas and the other sites, and
+# the public accession of 22 cohorts; lint, build and metadata audit passed.
+c6c787008b8bf5691d91479a6f7908c59cf0b0a4
