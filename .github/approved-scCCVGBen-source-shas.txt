@@ -2,4 +2,4 @@
 #
 # Only this commit is accepted. scripts/check-pages-workflow.mjs holds the same one
 # as approvedSource; change both together.
-946696a0178f0eddaa240791e323bf83a1093186
+639f1cd64d90e57eff7e79f8746758d4cf2bfec0
