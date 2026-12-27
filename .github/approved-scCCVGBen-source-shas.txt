@@ -1,0 +1,5 @@
+# The commit of PeterPonyu/scCCVGBen whose webapp/ folder is published.
+#
+# Only this commit is accepted. scripts/check-pages-workflow.mjs holds the same one
+# as approvedSource; change both together.
+0b74dfca442e010b17ea9596111e6beb0537dced
